@@ -30,7 +30,7 @@ Dieses Repository enthält den Code für einen ROS2 Node, der die Gangmuster (Ga
 
 1. Repository klonen:
    ```bash
-   git clone https://github.com/wggRobotic/ros2-gait-scheduler-node.git
+   git clone --recurse-submodules https://github.com/wggRobotic/ros2-gait-scheduler-node.git
    cd ros2-gait-scheduler-node
 2. Docker-Image bauen:
    ```bash

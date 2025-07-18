@@ -1,0 +1,3 @@
+[submodule "ros2-quadruped-interfaces"]
+	path = ros2-quadruped-interfaces
+	url = https://github.com/wggRobotic/ros2-quadruped-interfaces.git

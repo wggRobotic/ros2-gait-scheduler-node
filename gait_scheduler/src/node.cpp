@@ -1,11 +1,11 @@
 #include <cmath>
+#include <gait_scheduler/gait.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <quadruped_interfaces/srv/check_float.hpp>
 #include <rclcpp/logging.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp/service.hpp>
 #include <std_msgs/msg/float32_multi_array.hpp>
-#include <vector>
 
 using namespace std::chrono_literals;
 
@@ -37,14 +37,30 @@ public:
 
     timer = this->create_wall_timer(
         std::chrono::milliseconds(250),
-        std::bind(&QuadrupedTPNode::timerCallback, this));
+        std::bind(&QuadrupedGaitSchedulerNode::timerCallback, this));
   };
 
 private:
-  void cmdVelCallback(const geometry_msgs::msg::Twist::SharedPtr msg) {}
+  void cmdVelCallback(const geometry_msgs::msg::Twist::SharedPtr msg) {
+    *cmd_vel_msg = *msg;
+  }
 
-  void timerCallback() {}
+  void timerCallback() {
+    double now =
+        this->get_clock()->now().seconds(); // Current ROS time in seconds
 
+    // Example: use fixed gait for now
+    Gait gait = make_trot(1.0); // period = 1 second
+
+    std::vector<float> phase_array;
+    for (size_t i = 0; i < 4; ++i) {
+      float phase = static_cast<float>(gait.get_phase(i, now));
+      phase_array.push_back(phase);
+    }
+
+    gait_schedule_msg->data = phase_array;
+    gait_schedule_pub->publish(*gait_schedule_msg);
+  }
 
   rclcpp::TimerBase::SharedPtr timer;
   rclcpp::Publisher<std_msgs::msg::Float32MultiArray>::SharedPtr
@@ -53,11 +69,11 @@ private:
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub;
   geometry_msgs::msg::Twist::SharedPtr cmd_vel_msg;
   rclcpp::Client<quadruped_interfaces::srv::CheckFloat>::SharedPtr
-      set_step_height_service;
+      set_step_height_client;
   rclcpp::Client<quadruped_interfaces::srv::CheckFloat>::SharedPtr
-      set_step_width_service;
+      set_step_width_client;
   rclcpp::Client<quadruped_interfaces::srv::CheckFloat>::SharedPtr
-      set_stand_height_service;
+      set_stand_height_client;
 };
 
 int main(int argc, char **argv) {

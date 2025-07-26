@@ -1,5 +1,7 @@
+#include "gait_scheduler/advanced_gait.hpp"
 #include <cmath>
 #include <gait_scheduler/gait.hpp>
+#include <gait_scheduler/advanced_gait.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <quadruped_interfaces/srv/check_float.hpp>
 #include <rclcpp/logging.hpp>
@@ -50,11 +52,10 @@ private:
         this->get_clock()->now().seconds(); // Current ROS time in seconds
 
     // Example: use fixed gait for now
-    Gait gait = make_trot(1.0); // period = 1 second
-
+    AdvancedGait advanced_gait = AdvancedGait::make_trot(1.0); // period = 1 second
     std::vector<float> phase_array;
     for (size_t i = 0; i < 4; ++i) {
-      float phase = static_cast<float>(gait.get_phase(i, now));
+      float phase = static_cast<float>(advanced_gait.get_phase(i, now));
       phase_array.push_back(phase);
     }
 

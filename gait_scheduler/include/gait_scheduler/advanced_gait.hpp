@@ -1,8 +1,9 @@
 #pragma once
 #include <array>
 #include <cstddef>
+#include <gait_scheuler/gait.hpp>
 
-class AdvancedGait {
+class AdvancedGait : public Gait {
 public:
 /**
  * @brief Represents timing parameters for an advanced quadruped gait.
@@ -19,15 +20,4 @@ public:
  * Inspired by: https://www.hackster.io/472607/quadruped-robot-gait-planning-and-application-761df2
  */
   AdvancedGait(double swing_period, double clearance_period, double overlap_period);
-  double get_phase(std::size_t leg_index, double time_now) const;
-  
-  
-  static AdvancedGait make_trot(double period);
-  static AdvancedGait make_walk(double period);
-  static AdvancedGait make_amble(double period);
-private:
-    double m_SwingPeriod;
-    double m_ClearancePeriod;
-    double m_OverlapPeriod;
-    double m_GaitPeriod;
 };

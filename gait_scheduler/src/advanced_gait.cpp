@@ -1,5 +1,6 @@
 #include <cmath>
 #include <gait_scheduler/advanced_gait.hpp>
+#include <gait_scheuler/gait.hpp>
 
 AdvancedGait::AdvancedGait(double swing_period, double clearance_period,
                            double overlap_period)
@@ -12,21 +13,34 @@ double AdvancedGait::get_phase(std::size_t leg_index, double time_now) const {
   // Normalize time to [0, 1)
   double t_norm = std::fmod(time_now, m_GaitPeriod) / m_GaitPeriod;
 
-  // Calculate the phase for each leg based on the index
-  double phase = t_norm + (leg_index * (1.0 / 4.0));
-  phase = std::fmod(phase, 1.0); // Wrap around to [0, 1)
+  double start_overlap_ratio = (m_SwingPeriod + m_ClearancePeriod)/m_GaitPeriod;
+  switch (leg_index) {
+    case 0: // Front Left
+      double start_swing_ratio = 0.0;
+      double start_stance_ratio = m_SwingPeriod;
+      break;
+    case 1: // Front Right
+      double start_swing_ratio = m_SwingPeriod + m_ClearancePeriod + m_OverlapPeriod;
+      double start_stance_ratio =;
+      break;
+    case 2: // Back Left
+      double start_swing_ratio = m_SwingPeriod + m_ClearancePeriod * 2 + m_OverlapPeriod;
+      double start_stance_ratio =;
+      break;
+    case 3: // Back Right
+      double start_swing_ratio = m_ClearancePeriod;
+      double start_stance_ratio = m_ClearancePeriod + m_;
+      break;
+    default:
+      throw std::out_of_range("Invalid leg index");
 
-  double swing_ratio = m_SwingPeriod / m_GaitPeriod;
-  double clearance_ratio = m_ClearancePeriod / m_GaitPeriod;
-  double overlap_ratio = m_OverlapPeriod / m_GaitPeriod;
-
-  if (phase < swing_ratio) {
-    return phase / swing_ratio; // Swing phase
-  } else if (phase < (swing_ratio + clearance_ratio)) {
-    return 0.5; // Clearance
-  } else {
-    return (phase - swing_ratio - clearance_ratio) / overlap_ratio + 0.5;
+   if (t_norm >= start_swing_ratio && t_norm < start_swing_ratio + m_SwingPeriod/m_GaitPeriod) {
+    return 0 // swing_phase values between 0 and 0.5
+  }else{
+    // stance_phase values between 0.5 and 1.0
   }
+  }
+
 }
 AdvancedGait AdvancedGait::make_walk(double period) {
   return AdvancedGait(0.2 * period, 0.2 * period, 0.1 * period);

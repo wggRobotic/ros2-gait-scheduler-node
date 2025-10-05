@@ -8,9 +8,9 @@ public:
        double gait_period);
 
   // Returns a phase in [0.0, 1.0) where:
-  //   0.0   = start of swing
-  //   0.5   = start of stance
-  //   1.0   = end of stance (wraps to 0)
+  //   0.0   = start of stance
+  //   0.5   = start of swing
+  //   0.5   = end of swing (wraps to 0)
   double get_phase(std::size_t leg_index, double time_now) const;
 
 private:

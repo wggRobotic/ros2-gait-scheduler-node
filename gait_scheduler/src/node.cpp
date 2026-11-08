@@ -38,7 +38,7 @@ public:
             "set_stand_height");
 
     timer = this->create_wall_timer(
-        std::chrono::milliseconds(25),
+        std::chrono::milliseconds(10),
         std::bind(&QuadrupedGaitSchedulerNode::timerCallback, this));
   };
 
@@ -52,7 +52,7 @@ private:
         this->get_clock()->now().seconds(); // Current ROS time in seconds
 
     // Example: use fixed gait for now
-    Gait advanced_gait = make_trot(1.5); // period = 1 second
+    Gait advanced_gait = AdvancedGait::make_trot(1.5); // period = 1 second
     // AdvancedGait advanced_gait = AdvancedGait::make_trot(5.0);
     std::vector<float> phase_array;
     for (size_t i = 0; i < 4; ++i) {

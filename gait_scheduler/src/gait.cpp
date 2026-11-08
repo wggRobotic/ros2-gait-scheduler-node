@@ -13,12 +13,13 @@ double Gait::get_phase(std::size_t leg_index, double time_now) const {
   double leg_phase = std::fmod(t_norm - phase_offsets_[leg_index] + 1.0, 1.0);
 
   double duty = duty_cycle_[leg_index];
+
   if (leg_phase < duty) {
-    // Swing phase → scale to [0.0, 0.5)
-    return (leg_phase / duty) * 0.5 + 0.5;
+    // Stance phase → scale to [0.0, 0.5)
+    return (leg_phase / duty) * 0.5;
   } else {
-    // Stance phase → scale to [0.5, 1.0)
-    return ((leg_phase - duty) / (1.0 - duty)) * 0.5;
+    // Swing phase → scale to [0.5, 1.0)
+    return 0.5 + ((leg_phase - duty) / (1.0 - duty)) * 0.5;
   }
 }
 
@@ -27,7 +28,7 @@ Gait make_trot(double period) {
 }
 
 Gait make_walk(double period) {
-  return Gait({0.25, 0.25, 0.25, 0.25}, {0.0, 0.25, 0.5, 0.75}, period);
+  return Gait({0.75, 0.75, 0.75, 0.75}, {0.0, 0.25, 0.5, 0.75}, period);
 }
 
 Gait make_amble(double period) {

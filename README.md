@@ -2,39 +2,39 @@
 
 Dieses Repository enthält den Code für einen ROS2 Node, der die Gangmuster (Gaits) eines quadrupeden Roboters verwaltet und automatisch zwischen verschiedenen Modi wechselt.
 
-## Inhalt und Zielsetzung
+## Content and Objective
 
-- **Gait-Management:** Planung und Umschaltung zwischen verschiedenen Gangmustern.
-- **Automatisierung:** Dynamische Anpassung des Bewegungsablaufs anhand von Steuerbefehlen und Zustandsdaten.
-- **Lehrinhalt:** Vermittlung der Grundlagen von Bewegungsplanung und Mustererkennung in der Robotik.
+- **Gait management:** Planning and switching between different gait patterns.
+- **Automation:** Dynamic adjustment of movement sequences based on control commands and state data.
+- **Educational content:** Explaining the fundamentals of motion planning and pattern recognition in robotics.
 
-## Hintergrundwissen
+## Background Knowledge
 
-- **Gait:** Definition und Beispiele (z. B. Gehen, Trotten) in der Beinrobotik.
-- **Planung:** Wie und warum Bewegungsmuster zeitlich gesteuert werden.
-- **ROS2 Kommunikation:** Weitergabe von Steuerbefehlen an nachgelagerte Nodes (z. B. den Trajectory Planner).
+- **Gait:** Definition and examples (e.g., walking, trotting) in legged robotics.
+- **Planning:** How and why gait patterns are controlled over time.
+- **ROS2 communication:** Passing control commands to downstream nodes (e.g., the trajectory planner).
 
-## Voraussetzungen
+## Prerequisites
 
-- Grundverständnis von ROS2-Nodes und -Topics.
-- Basiswissen über Bewegungsabläufe in Robotern.
-- Interesse an der Planung und Steuerung von komplexen Systemen.
+- Basic understanding of ROS2 nodes and topics.
+- Basic knowledge of movement sequences in robots.
+- Interest in planning and controlling complex robotic systems.
 
-## Aufbau des Codes
+## Structure of the Code
 
-- **Eingabe:** Empfang von Steuerbefehlen (z. B. über Twist-Nachrichten).
-- **Planung:** Auswahl und Anpassung des entsprechenden Gait-Modus.
-- **Ausgabe:** Publizieren des aktuellen Gangplans an den Trajectory Planner.
+- **Input:** Receiving control commands (e.g., via Twist messages).
+- **Planning:** Selecting and adapting the appropriate gait mode.
+- **Output:** Publishing the current gait plan to the trajectory planner.
 
-## Wie baue und starte ich den Container?
+## How do I build and start the container?
 
-1. Repository klonen:
+1. Clone the repository:
    ```bash
    git clone --recurse-submodules https://github.com/wggRobotic/ros2-gait-scheduler-node.git
    cd ros2-gait-scheduler-node
-2. Docker-Image bauen:
+2. Build the Docker image:
    ```bash
    docker build -t ros2-gait-scheduler-node .
-3. Container starten:
+3. Start the container:
    ```bash
-    docker run --rm ros2-gait-scheduler-node
+   docker run --rm ros2-gait-scheduler-node

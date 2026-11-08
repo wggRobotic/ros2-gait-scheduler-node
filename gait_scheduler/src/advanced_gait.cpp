@@ -3,7 +3,7 @@
 
 AdvancedGait::AdvancedGait(double swing_period, double clearance_period, double overlap_period)
     : Gait(
-        // --- 1. Duty Cycle (Stance-Anteil) für alle 4 Beine ---
+        // --- 1. Duty cycle (stance share) for all 4 legs ---
         [=]() {
             double total_period = (swing_period + clearance_period + overlap_period) * 2.0;
             if (total_period <= 0.0) {
@@ -14,7 +14,7 @@ AdvancedGait::AdvancedGait(double swing_period, double clearance_period, double 
             return std::array<double, 4>{duty, duty, duty, duty};
         }(),
 
-        // --- 2. Phase Offsets (NORMALISIERT auf [0.0, 1.0)) ---
+        // --- 2. Phase offsets (normalized to [0.0, 1.0)) ---
         [=]() {
             double total_period = (swing_period + clearance_period + overlap_period) * 2.0;
             
@@ -31,11 +31,11 @@ AdvancedGait::AdvancedGait(double swing_period, double clearance_period, double 
             };
         }(),
 
-        // --- 3. Gesamtperiode ---
+        // --- 3. Total gait period ---
         (swing_period + clearance_period + overlap_period) * 2.0
     ) {}
 
-// Factory-Methoden
+// Factory methods
 AdvancedGait AdvancedGait::make_walk(double period) {
     double swing = 0.25 * period;
     double clearance = 0.05 * period;
